@@ -1,0 +1,121 @@
+id,predicted_state,predicted_intensity,confidence,uncertain_flag,what_to_do,when_to_do,supportive_message
+10001,focused,1,0.671,0,light_planning,tomorrow_morning,You're in a steady place. A little light planning now sets you up for a smoother day.
+10002,restless,5,0.376,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10003,focused,5,0.657,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10004,focused,1,0.628,0,deep_work,now,You're in a great state to focus. Channel this energy into something meaningful — now's the time.
+10005,neutral,5,0.522,0,pause,now,It sounds like things are pretty intense right now. Take a breath. You don't have to figure it all out right now — just pause and be present.
+10006,mixed,4,0.552,0,journaling,now,It sounds like things are pretty intense right now. Your thoughts seem tangled or conflicted. Writing them out can bring clarity and perspective.
+10007,restless,4,0.6,0,grounding,now,It sounds like things are pretty intense right now. You seem unsettled. A quick grounding exercise will bring you back to the present moment.
+10008,overwhelmed,3,0.547,0,grounding,within_15_min,You seem unsettled. A quick grounding exercise will bring you back to the present moment.
+10009,restless,1,0.728,0,journaling,within_15_min,Your thoughts seem tangled or conflicted. Writing them out can bring clarity and perspective.
+10010,overwhelmed,2,0.337,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10011,calm,4,0.467,0,light_planning,within_15_min,It sounds like things are pretty intense right now. You're in a steady place. A little light planning now sets you up for a smoother day.
+10012,calm,4,0.433,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10013,overwhelmed,1,0.312,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10014,focused,3,0.824,0,deep_work,now,You're in a great state to focus. Channel this energy into something meaningful — now's the time.
+10015,focused,1,0.408,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10016,neutral,1,0.659,0,rest,tonight,Your body is asking for a break. Honor that — rest is productive too.
+10017,mixed,5,0.636,0,journaling,now,It sounds like things are pretty intense right now. Your thoughts seem tangled or conflicted. Writing them out can bring clarity and perspective.
+10018,mixed,4,0.69,0,journaling,now,It sounds like things are pretty intense right now. Your thoughts seem tangled or conflicted. Writing them out can bring clarity and perspective.
+10019,focused,5,0.638,0,deep_work,now,It sounds like things are pretty intense right now. You're in a great state to focus. Channel this energy into something meaningful — now's the time.
+10020,calm,1,0.495,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10021,overwhelmed,5,0.741,0,box_breathing,now,It sounds like things are pretty intense right now. You seem to be carrying a lot. Let's slow things down — try box breathing to reset your nervous system.
+10022,calm,5,0.645,0,light_planning,within_15_min,It sounds like things are pretty intense right now. You're in a steady place. A little light planning now sets you up for a smoother day.
+10023,overwhelmed,4,0.512,0,box_breathing,now,It sounds like things are pretty intense right now. You seem to be carrying a lot. Let's slow things down — try box breathing to reset your nervous system.
+10024,neutral,2,0.4,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10025,mixed,4,0.408,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10026,overwhelmed,4,0.573,0,box_breathing,now,It sounds like things are pretty intense right now. You seem to be carrying a lot. Let's slow things down — try box breathing to reset your nervous system.
+10027,mixed,1,0.63,0,pause,within_15_min,Take a breath. You don't have to figure it all out right now — just pause and be present.
+10028,overwhelmed,3,0.51,0,grounding,within_15_min,You seem unsettled. A quick grounding exercise will bring you back to the present moment.
+10029,overwhelmed,5,0.671,0,box_breathing,now,It sounds like things are pretty intense right now. You seem to be carrying a lot. Let's slow things down — try box breathing to reset your nervous system.
+10030,calm,3,0.474,0,light_planning,within_15_min,You're in a steady place. A little light planning now sets you up for a smoother day.
+10031,focused,4,0.703,0,deep_work,now,It sounds like things are pretty intense right now. You're in a great state to focus. Channel this energy into something meaningful — now's the time.
+10032,restless,3,0.401,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10033,overwhelmed,1,0.766,0,grounding,within_15_min,You seem unsettled. A quick grounding exercise will bring you back to the present moment.
+10034,neutral,4,0.618,0,rest,tonight,It sounds like things are pretty intense right now. Your body is asking for a break. Honor that — rest is productive too.
+10035,focused,4,0.712,0,deep_work,now,It sounds like things are pretty intense right now. You're in a great state to focus. Channel this energy into something meaningful — now's the time.
+10036,restless,3,0.595,0,journaling,within_15_min,Your thoughts seem tangled or conflicted. Writing them out can bring clarity and perspective.
+10037,calm,1,0.355,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10038,focused,2,0.661,0,light_planning,tomorrow_morning,You're in a steady place. A little light planning now sets you up for a smoother day.
+10039,mixed,2,0.689,0,pause,within_15_min,Take a breath. You don't have to figure it all out right now — just pause and be present.
+10040,mixed,3,0.694,0,pause,within_15_min,Take a breath. You don't have to figure it all out right now — just pause and be present.
+10041,calm,3,0.461,0,light_planning,within_15_min,You're in a steady place. A little light planning now sets you up for a smoother day.
+10042,neutral,5,0.459,0,pause,now,It sounds like things are pretty intense right now. Take a breath. You don't have to figure it all out right now — just pause and be present.
+10043,calm,1,0.605,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10044,calm,3,0.549,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10045,restless,5,0.416,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10046,focused,5,0.669,0,light_planning,tomorrow_morning,It sounds like things are pretty intense right now. You're in a steady place. A little light planning now sets you up for a smoother day.
+10047,focused,4,0.77,0,deep_work,now,It sounds like things are pretty intense right now. You're in a great state to focus. Channel this energy into something meaningful — now's the time.
+10048,calm,3,0.47,0,light_planning,within_15_min,You're in a steady place. A little light planning now sets you up for a smoother day.
+10049,restless,4,0.478,0,grounding,now,It sounds like things are pretty intense right now. You seem unsettled. A quick grounding exercise will bring you back to the present moment.
+10050,restless,4,0.695,0,grounding,now,It sounds like things are pretty intense right now. You seem unsettled. A quick grounding exercise will bring you back to the present moment.
+10051,mixed,2,0.597,0,pause,within_15_min,Take a breath. You don't have to figure it all out right now — just pause and be present.
+10052,restless,5,0.631,0,grounding,now,It sounds like things are pretty intense right now. You seem unsettled. A quick grounding exercise will bring you back to the present moment.
+10053,calm,5,0.722,0,light_planning,within_15_min,It sounds like things are pretty intense right now. You're in a steady place. A little light planning now sets you up for a smoother day.
+10054,overwhelmed,5,0.615,0,box_breathing,now,It sounds like things are pretty intense right now. You seem to be carrying a lot. Let's slow things down — try box breathing to reset your nervous system.
+10055,mixed,5,0.704,0,journaling,now,It sounds like things are pretty intense right now. Your thoughts seem tangled or conflicted. Writing them out can bring clarity and perspective.
+10056,focused,4,0.737,0,light_planning,tomorrow_morning,It sounds like things are pretty intense right now. You're in a steady place. A little light planning now sets you up for a smoother day.
+10057,overwhelmed,3,0.702,0,grounding,within_15_min,You seem unsettled. A quick grounding exercise will bring you back to the present moment.
+10058,neutral,4,0.394,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10059,mixed,5,0.493,0,journaling,now,It sounds like things are pretty intense right now. Your thoughts seem tangled or conflicted. Writing them out can bring clarity and perspective.
+10060,calm,1,0.416,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10061,neutral,1,0.453,0,rest,tonight,Your body is asking for a break. Honor that — rest is productive too.
+10062,calm,1,0.389,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10063,restless,5,0.387,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10064,neutral,4,0.486,0,pause,now,It sounds like things are pretty intense right now. Take a breath. You don't have to figure it all out right now — just pause and be present.
+10065,neutral,5,0.814,0,pause,now,It sounds like things are pretty intense right now. Take a breath. You don't have to figure it all out right now — just pause and be present.
+10066,restless,5,0.658,0,grounding,now,It sounds like things are pretty intense right now. You seem unsettled. A quick grounding exercise will bring you back to the present moment.
+10067,restless,5,0.721,0,grounding,now,It sounds like things are pretty intense right now. You seem unsettled. A quick grounding exercise will bring you back to the present moment.
+10068,overwhelmed,3,0.659,0,grounding,within_15_min,You seem unsettled. A quick grounding exercise will bring you back to the present moment.
+10069,neutral,3,0.633,0,rest,tonight,Your body is asking for a break. Honor that — rest is productive too.
+10070,restless,1,0.483,0,journaling,within_15_min,Your thoughts seem tangled or conflicted. Writing them out can bring clarity and perspective.
+10071,mixed,3,0.51,0,pause,within_15_min,Take a breath. You don't have to figure it all out right now — just pause and be present.
+10072,neutral,4,0.404,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10073,restless,4,0.614,0,grounding,now,It sounds like things are pretty intense right now. You seem unsettled. A quick grounding exercise will bring you back to the present moment.
+10074,mixed,1,0.62,0,pause,within_15_min,Take a breath. You don't have to figure it all out right now — just pause and be present.
+10075,neutral,2,0.288,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10076,mixed,3,0.818,0,pause,within_15_min,Take a breath. You don't have to figure it all out right now — just pause and be present.
+10077,neutral,2,0.646,0,rest,tonight,Your body is asking for a break. Honor that — rest is productive too.
+10078,restless,5,0.549,0,grounding,now,It sounds like things are pretty intense right now. You seem unsettled. A quick grounding exercise will bring you back to the present moment.
+10079,restless,4,0.576,0,grounding,now,It sounds like things are pretty intense right now. You seem unsettled. A quick grounding exercise will bring you back to the present moment.
+10080,mixed,4,0.473,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10081,restless,4,0.633,0,grounding,now,It sounds like things are pretty intense right now. You seem unsettled. A quick grounding exercise will bring you back to the present moment.
+10082,mixed,5,0.347,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10083,neutral,1,0.349,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10084,overwhelmed,3,0.735,0,grounding,within_15_min,You seem unsettled. A quick grounding exercise will bring you back to the present moment.
+10085,calm,1,0.367,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10086,restless,4,0.539,0,grounding,now,It sounds like things are pretty intense right now. You seem unsettled. A quick grounding exercise will bring you back to the present moment.
+10087,mixed,4,0.608,0,journaling,now,It sounds like things are pretty intense right now. Your thoughts seem tangled or conflicted. Writing them out can bring clarity and perspective.
+10088,neutral,5,0.635,0,pause,now,It sounds like things are pretty intense right now. Take a breath. You don't have to figure it all out right now — just pause and be present.
+10089,calm,3,0.672,0,light_planning,within_15_min,You're in a steady place. A little light planning now sets you up for a smoother day.
+10090,mixed,5,0.437,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10091,neutral,5,0.668,0,rest,tonight,It sounds like things are pretty intense right now. Your body is asking for a break. Honor that — rest is productive too.
+10092,overwhelmed,3,0.372,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10093,mixed,5,0.6,0,journaling,now,It sounds like things are pretty intense right now. Your thoughts seem tangled or conflicted. Writing them out can bring clarity and perspective.
+10094,focused,5,0.48,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10095,neutral,4,0.375,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10096,overwhelmed,4,0.317,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10097,mixed,3,0.422,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10098,overwhelmed,5,0.843,0,box_breathing,now,It sounds like things are pretty intense right now. You seem to be carrying a lot. Let's slow things down — try box breathing to reset your nervous system.
+10099,mixed,3,0.629,0,pause,within_15_min,Take a breath. You don't have to figure it all out right now — just pause and be present.
+10100,mixed,5,0.526,0,journaling,now,It sounds like things are pretty intense right now. Your thoughts seem tangled or conflicted. Writing them out can bring clarity and perspective.
+10101,calm,5,0.649,0,light_planning,within_15_min,It sounds like things are pretty intense right now. You're in a steady place. A little light planning now sets you up for a smoother day.
+10102,overwhelmed,2,0.701,0,grounding,within_15_min,You seem unsettled. A quick grounding exercise will bring you back to the present moment.
+10103,calm,4,0.628,0,light_planning,within_15_min,It sounds like things are pretty intense right now. You're in a steady place. A little light planning now sets you up for a smoother day.
+10104,mixed,1,0.499,0,pause,within_15_min,Take a breath. You don't have to figure it all out right now — just pause and be present.
+10105,focused,4,0.605,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10106,neutral,2,0.726,0,pause,now,Take a breath. You don't have to figure it all out right now — just pause and be present.
+10107,restless,2,0.456,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10108,mixed,4,0.347,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10109,neutral,4,0.652,0,pause,now,It sounds like things are pretty intense right now. Take a breath. You don't have to figure it all out right now — just pause and be present.
+10110,mixed,4,0.379,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
+10111,mixed,5,0.659,0,journaling,now,It sounds like things are pretty intense right now. Your thoughts seem tangled or conflicted. Writing them out can bring clarity and perspective.
+10112,mixed,1,0.582,0,pause,within_15_min,Take a breath. You don't have to figure it all out right now — just pause and be present.
+10113,calm,3,0.684,0,light_planning,within_15_min,You're in a steady place. A little light planning now sets you up for a smoother day.
+10114,neutral,4,0.579,0,pause,now,It sounds like things are pretty intense right now. Take a breath. You don't have to figure it all out right now — just pause and be present.
+10115,calm,3,0.893,0,light_planning,within_15_min,You're in a steady place. A little light planning now sets you up for a smoother day.
+10116,overwhelmed,3,0.731,0,grounding,within_15_min,You seem unsettled. A quick grounding exercise will bring you back to the present moment.
+10117,neutral,5,0.826,0,pause,now,It sounds like things are pretty intense right now. Take a breath. You don't have to figure it all out right now — just pause and be present.
+10118,focused,5,0.688,0,deep_work,now,It sounds like things are pretty intense right now. You're in a great state to focus. Channel this energy into something meaningful — now's the time.
+10119,mixed,3,0.654,0,pause,within_15_min,Take a breath. You don't have to figure it all out right now — just pause and be present.
+10120,mixed,3,0.395,1,pause,now,It's okay not to have all the answers right now. Take it one moment at a time.
