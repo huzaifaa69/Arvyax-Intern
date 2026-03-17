@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ArvyaX — Emotional Guidance System</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px; color: #f0f0f0;
+    }
+    .card {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px; padding: 36px;
+      width: 100%; max-width: 620px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    .logo { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #7ecfb0; margin-bottom: 6px; }
+    h1 { font-size: 24px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .subtitle { font-size: 13px; color: rgba(255,255,255,0.45); margin-bottom: 28px; }
+    label { display: block; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #7ecfb0; margin-bottom: 6px; }
+    textarea {
+      width: 100%; background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15); border-radius: 10px;
+      padding: 12px 14px; font-size: 14px; color: #f0f0f0;
+      resize: vertical; min-height: 90px; outline: none; transition: border 0.2s; margin-bottom: 18px;
+    }
+    textarea:focus { border-color: #7ecfb0; }
+    textarea::placeholder { color: rgba(255,255,255,0.25); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+    .field { display: flex; flex-direction: column; }
+    select {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 8px; padding: 8px 10px; font-size: 13px; color: #f0f0f0; outline: none; cursor: pointer;
+    }
+    select option { background: #203a43; }
+    .slider-row { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .slider-row label { margin-bottom: 0; min-width: 110px; }
+    input[type=range] { flex: 1; accent-color: #7ecfb0; }
+    .slider-val { font-size: 13px; font-weight: 700; color: #7ecfb0; min-width: 20px; text-align: right; }
+    button {
+      width: 100%; padding: 14px;
+      background: linear-gradient(135deg, #7ecfb0, #4ab88a);
+      border: none; border-radius: 10px; font-size: 15px; font-weight: 700;
+      color: #0f2027; cursor: pointer; transition: opacity 0.2s, transform 0.1s; margin-top: 6px;
+    }
+    button:hover { opacity: 0.9; transform: translateY(-1px); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .result {
+      margin-top: 24px; background: rgba(126,207,176,0.08);
+      border: 1px solid rgba(126,207,176,0.25); border-radius: 14px;
+      padding: 20px; display: none;
+    }
+    .result.show { display: block; animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+    .result-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 14px;
+    }
+    .result-row:last-child { border-bottom: none; }
+    .result-label { color: rgba(255,255,255,0.5); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+    .result-value { font-weight: 700; color: #fff; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+    .badge-green  { background: rgba(126,207,176,0.2); color: #7ecfb0; }
+    .badge-orange { background: rgba(255,160,80,0.2);  color: #ffa050; }
+    .badge-red    { background: rgba(255,80,80,0.2);   color: #ff7070; }
+    .badge-blue   { background: rgba(80,160,255,0.2);  color: #70b8ff; }
+    .message-box {
+      margin-top: 14px; padding: 14px;
+      background: rgba(255,255,255,0.05); border-left: 3px solid #7ecfb0;
+      border-radius: 0 8px 8px 0; font-size: 14px; line-height: 1.6;
+      color: rgba(255,255,255,0.85); font-style: italic;
+    }
+    .conf-wrap { flex:1; margin-left:12px; background: rgba(255,255,255,0.1); border-radius:4px; height:6px; overflow:hidden; }
+    .conf-bar { height:100%; border-radius:4px; background: linear-gradient(90deg,#7ecfb0,#4ab88a); transition: width 0.6s ease; }
+    .spinner { display:inline-block; width:16px; height:16px; border:2px solid rgba(15,32,39,0.3); border-top-color:#0f2027; border-radius:50%; animation:spin 0.7s linear infinite; vertical-align:middle; margin-right:6px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">🌿 ArvyaX</div>
+  <h1>Emotional Guidance System</h1>
+  <p class="subtitle">Write a short reflection — we'll understand your state and guide your next step.</p>
+
+  <label>Your Reflection</label>
+  <textarea id="journal" placeholder="e.g. The session helped me slow down but I still feel a little restless..."></textarea>
+
+  <div class="grid">
+    <div class="field">
+      <label>Ambience</label>
+      <select id="ambience">
+        <option value="forest">🌲 Forest</option>
+        <option value="ocean">🌊 Ocean</option>
+        <option value="rain">🌧 Rain</option>
+        <option value="mountain">⛰ Mountain</option>
+        <option value="cafe">☕ Café</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Time of Day</label>
+      <select id="time_of_day">
+        <option value="early_morning">🌅 Early Morning</option>
+        <option value="morning">☀️ Morning</option>
+        <option value="afternoon" selected>🌤 Afternoon</option>
+        <option value="evening">🌆 Evening</option>
+        <option value="night">🌙 Night</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Previous Mood</label>
+      <select id="prev_mood">
+        <option value="calm">Calm</option>
+        <option value="focused">Focused</option>
+        <option value="neutral" selected>Neutral</option>
+        <option value="mixed">Mixed</option>
+        <option value="restless">Restless</option>
+        <option value="overwhelmed">Overwhelmed</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Reflection Quality</label>
+      <select id="reflection_quality">
+        <option value="clear">Clear</option>
+        <option value="vague" selected>Vague</option>
+        <option value="conflicted">Conflicted</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="slider-row">
+    <label>😴 Sleep (hrs)</label>
+    <input type="range" id="sleep" min="3" max="10" step="0.5" value="7" oninput="document.getElementById('sv').textContent=this.value">
+    <span class="slider-val" id="sv">7</span>
+  </div>
+  <div class="slider-row">
+    <label>⚡ Energy</label>
+    <input type="range" id="energy" min="1" max="10" value="5" oninput="document.getElementById('ev').textContent=this.value">
+    <span class="slider-val" id="ev">5</span>
+  </div>
+  <div class="slider-row">
+    <label>🔥 Stress</label>
+    <input type="range" id="stress" min="1" max="10" value="5" oninput="document.getElementById('stv').textContent=this.value">
+    <span class="slider-val" id="stv">5</span>
+  </div>
+
+  <button id="btn" onclick="predict()">Analyse My State</button>
+
+  <div class="result" id="result">
+    <div class="result-row">
+      <span class="result-label">Emotional State</span>
+      <span class="result-value" id="r_state"></span>
+    </div>
+    <div class="result-row">
+      <span class="result-label">Intensity</span>
+      <span class="result-value" id="r_intensity"></span>
+    </div>
+    <div class="result-row">
+      <span class="result-label">Confidence</span>
+      <span class="result-value" style="display:flex;align-items:center;gap:8px;">
+        <span id="r_conf_text"></span>
+        <div class="conf-wrap"><div class="conf-bar" id="r_conf_bar" style="width:0%"></div></div>
+      </span>
+    </div>
+    <div class="result-row">
+      <span class="result-label">Uncertain</span>
+      <span class="result-value" id="r_uncertain"></span>
+    </div>
+    <div class="result-row">
+      <span class="result-label">What To Do</span>
+      <span class="result-value" id="r_what"></span>
+    </div>
+    <div class="result-row">
+      <span class="result-label">When</span>
+      <span class="result-value" id="r_when"></span>
+    </div>
+    <div class="message-box" id="r_message"></div>
+  </div>
+</div>
+
+<script>
+const STATE_COLORS = { calm:'badge-green', focused:'badge-green', neutral:'badge-blue', mixed:'badge-blue', restless:'badge-orange', overwhelmed:'badge-red' };
+const ACTION_EMOJI = { box_breathing:'🫁', journaling:'📓', grounding:'🌱', deep_work:'💡', yoga:'🧘', sound_therapy:'🎵', light_planning:'📋', rest:'😴', movement:'🚶', pause:'⏸' };
+const WHEN_LABEL   = { now:'⚡ Now', within_15_min:'⏱ Within 15 min', later_today:'🕒 Later Today', tonight:'🌙 Tonight', tomorrow_morning:'🌅 Tomorrow Morning' };
+
+function localPredict(d) {
+  const text = (d.journal_text||"").toLowerCase();
+  const words = new Set(text.split(/\W+/).filter(Boolean));
+  const lex = {
+    calm:        ["calm","peaceful","relaxed","serene","still","quiet","settled","ease","tranquil","slowed"],
+    restless:    ["restless","racing","buzz","fidgety","unsettled","agitated","distracted","scattered"],
+    neutral:     ["ok","fine","alright","okay","normal","average","nothing","ordinary"],
+    focused:     ["focused","clear","sharp","motivated","productive","determined","ready","energized","organize","concentrate"],
+    mixed:       ["mixed","between","unsure","both","confused","conflicted","but","yet","however","although","though"],
+    overwhelmed: ["overwhelmed","heavy","swamped","anxious","worried","stressed","chaotic","lost","drained"]
+  };
+  let scores = {};
+  for (const [s,kws] of Object.entries(lex)) scores[s] = kws.filter(w=>words.has(w)).length;
+  const stress=parseFloat(d.stress_level)||5, energy=parseFloat(d.energy_level)||5, sleep=parseFloat(d.sleep_hours)||7;
+  if (stress>=7) scores.overwhelmed=(scores.overwhelmed||0)+2;
+  if (stress>=8&&energy<=3) scores.overwhelmed=(scores.overwhelmed||0)+3;
+  if (energy>=7&&stress<=4) scores.focused=(scores.focused||0)+2;
+  if (sleep<5) scores.restless=(scores.restless||0)+1;
+  if (d.reflection_quality==="conflicted") scores.mixed=(scores.mixed||0)+2;
+  const wc = text.trim().split(/\s+/).length;
+  const predicted_state = Object.entries(scores).sort((a,b)=>b[1]-a[1])[0][0];
+  const maxS=Math.max(...Object.values(scores)), totalS=Object.values(scores).reduce((a,b)=>a+b,0);
+  const confidence = totalS>0 ? Math.min(0.95, 0.4+(maxS/(totalS+1))*0.6) : 0.4;
+  const uncertain_flag = (confidence<0.45||wc<=4) ? 1 : 0;
+  let intensity=3;
+  if (stress>=8||(scores.overwhelmed||0)>=3) intensity=5;
+  else if (stress>=6||(scores.overwhelmed||0)>=2) intensity=4;
+  else if (stress<=3&&energy>=7) intensity=2;
+  else if (stress<=2) intensity=1;
+  const time=d.time_of_day||"morning";
+  let what,when;
+  if (uncertain_flag) { what="pause"; when="now"; }
+  else if (stress>=8&&energy<=3) { what="box_breathing"; when="now"; }
+  else if (predicted_state==="overwhelmed") { what=intensity>=4?"box_breathing":"grounding"; when=intensity>=4?"now":"within_15_min"; }
+  else if (predicted_state==="restless")    { what=intensity>=4?"grounding":"journaling"; when=intensity>=4?"now":"within_15_min"; }
+  else if (predicted_state==="calm")  { what=energy>=6?"deep_work":"light_planning"; when=energy>=6&&["morning","afternoon","early_morning"].includes(time)?"now":"within_15_min"; }
+  else if (predicted_state==="focused") { what="deep_work"; when=["morning","afternoon","early_morning"].includes(time)?"now":"tomorrow_morning"; }
+  else if (predicted_state==="mixed")  { what="journaling"; when=intensity>=4?"now":"within_15_min"; }
+  else { what=stress>6?"light_planning":"pause"; when=["night","evening"].includes(time)?"tonight":"now"; }
+  if (["night","evening"].includes(time)&&["deep_work","movement"].includes(what)) { what="rest"; when="tonight"; }
+  const msgs={box_breathing:"You seem to be carrying a lot. Let's slow things down — try box breathing to reset your nervous system.",journaling:"Your thoughts seem tangled. Writing them out can bring clarity and perspective.",grounding:"You seem unsettled. A quick grounding exercise will bring you back to the present moment.",deep_work:"You're in a great state to focus. Channel this energy into something meaningful — now's the time.",light_planning:"You're in a steady place. A little light planning sets you up for a smoother day.",rest:"Your body is asking for a break. Honor that — rest is productive too.",movement:"Some physical movement could shift your energy. A short walk or stretch can work wonders.",pause:"Take a breath. You don't have to figure it all out right now — just pause and be present.",sound_therapy:"Sometimes sound is the softest healer. Let calming audio carry you somewhere better.",yoga:"Your body and mind could use some gentle reconnection. A short yoga session will help."};
+  let message=msgs[what]||"Take a moment for yourself.";
+  if (intensity>=4) message="It sounds like things are pretty intense right now. "+message;
+  if (uncertain_flag) message="It's okay not to have all the answers right now. Take it one moment at a time.";
+  return {predicted_state, predicted_intensity:intensity, confidence:confidence.toFixed(3), uncertain_flag, what_to_do:what, when_to_do:when, supportive_message:message};
+}
+
+async function predict() {
+  const journal=document.getElementById("journal").value.trim();
+  if (!journal) { alert("Please write a short reflection first."); return; }
+  const btn=document.getElementById("btn");
+  btn.disabled=true; btn.innerHTML='<span class="spinner"></span>Analysing...';
+  document.getElementById("result").classList.remove("show");
+  const payload={journal_text:journal, ambience_type:document.getElementById("ambience").value, time_of_day:document.getElementById("time_of_day").value, previous_day_mood:document.getElementById("prev_mood").value, reflection_quality:document.getElementById("reflection_quality").value, sleep_hours:parseFloat(document.getElementById("sleep").value), energy_level:parseInt(document.getElementById("energy").value), stress_level:parseInt(document.getElementById("stress").value), duration_min:20, face_emotion_hint:"none"};
+  await new Promise(r=>setTimeout(r,700));
+  let data;
+  try {
+    const resp=await Promise.race([fetch("http://localhost:5000/predict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}),new Promise((_,rej)=>setTimeout(()=>rej(new Error("t")),1500))]);
+    data=await resp.json();
+  } catch { data=localPredict(payload); }
+  showResult(data);
+  btn.disabled=false; btn.innerHTML="Analyse My State";
+}
+
+function showResult(d) {
+  const sc=STATE_COLORS[d.predicted_state]||"badge-blue";
+  document.getElementById("r_state").innerHTML=`<span class="badge ${sc}">${d.predicted_state}</span>`;
+  const ic=["","badge-green","badge-green","badge-blue","badge-orange","badge-red"];
+  document.getElementById("r_intensity").innerHTML=`<span class="badge ${ic[d.predicted_intensity]||'badge-blue'}">${d.predicted_intensity} / 5</span>`;
+  const pct=Math.round(parseFloat(d.confidence)*100);
+  document.getElementById("r_conf_text").textContent=pct+"%";
+  document.getElementById("r_conf_bar").style.width=pct+"%";
+  document.getElementById("r_uncertain").innerHTML=d.uncertain_flag?'<span class="badge badge-orange">⚠️ Uncertain</span>':'<span class="badge badge-green">✅ Confident</span>';
+  document.getElementById("r_what").textContent=(ACTION_EMOJI[d.what_to_do]||"✨")+" "+d.what_to_do.replace(/_/g," ");
+  document.getElementById("r_when").textContent=WHEN_LABEL[d.when_to_do]||d.when_to_do;
+  document.getElementById("r_message").textContent="💬 "+d.supportive_message;
+  document.getElementById("result").classList.add("show");
+}
+</script>
+</body>
+</html>
